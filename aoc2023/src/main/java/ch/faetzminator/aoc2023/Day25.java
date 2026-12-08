@@ -34,7 +34,7 @@ public class Day25 {
         PuzzleUtil.end(solution, timer);
     }
 
-    private final NodeFactory<String> nodeFactory = new NodeFactory<>();
+    private final NodeFactory<Node<String>, String> nodeFactory = new NodeFactory<>();
 
     private static final Pattern LINE_PATTERN = Pattern.compile("(\\w+):\\s+(.*?)");
     private static final Pattern WHITESPACES = Pattern.compile("\\s+");

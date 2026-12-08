@@ -29,7 +29,7 @@ public class Day23 {
 
     private static final Pattern LINE_PATTERN = Pattern.compile("([a-z]+)\\-([a-z]+)");
 
-    private final NodeFactory<String> nodeFactory = new NodeFactory<>();
+    private final NodeFactory<Node<String>, String> nodeFactory = new NodeFactory<>();
 
     public void parseLine(final String input) {
         final Matcher matcher = LINE_PATTERN.matcher(input);

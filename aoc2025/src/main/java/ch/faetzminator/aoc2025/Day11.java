@@ -28,7 +28,7 @@ public class Day11 {
     private static final Pattern LINE_PATTERN = Pattern.compile("(\\S+): (\\S+(?: \\S+)*)");
     private static final Pattern SPACE_PATTERN = Pattern.compile(" ");
 
-    private final NodeFactory<String> nodeFactory = new NodeFactory<>(true);
+    private final NodeFactory<Node<String>, String> nodeFactory = new NodeFactory<>(true);
 
     public void parseLine(final String input) {
         final Matcher matcher = LINE_PATTERN.matcher(input);
