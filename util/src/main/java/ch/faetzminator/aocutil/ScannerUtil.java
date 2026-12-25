@@ -9,6 +9,21 @@ public final class ScannerUtil {
     private ScannerUtil() {
     }
 
+    public static List<List<List<String>>> readNonBlankLinesBlocksOfBlocks() {
+        try (Scanner scanner = new Scanner(System.in)) {
+            return readNonBlankLinesBlocksOfBlocks(scanner);
+        }
+    }
+
+    public static List<List<List<String>>> readNonBlankLinesBlocksOfBlocks(final Scanner scanner) {
+        final List<List<List<String>>> result = new ArrayList<>();
+        List<List<String>> lines;
+        while (!(lines = readNonBlankLinesBlocks(scanner)).isEmpty()) {
+            result.add(lines);
+        }
+        return result;
+    }
+
     public static List<List<String>> readNonBlankLinesBlocks() {
         try (Scanner scanner = new Scanner(System.in)) {
             return readNonBlankLinesBlocks(scanner);
