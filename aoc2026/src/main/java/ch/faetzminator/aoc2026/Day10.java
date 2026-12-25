@@ -1,17 +1,13 @@
 package ch.faetzminator.aoc2026;
 
-import java.util.HashMap;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
-import java.util.Queue;
 
 import ch.faetzminator.aocutil.CharEnum;
-import ch.faetzminator.aocutil.Direction;
 import ch.faetzminator.aocutil.PuzzleUtil;
 import ch.faetzminator.aocutil.ScannerUtil;
 import ch.faetzminator.aocutil.Timer;
-import ch.faetzminator.aocutil.grid.ElementAtPosition;
+import ch.faetzminator.aocutil.grid.DistanceUtil;
+import ch.faetzminator.aocutil.grid.ElementWithDistances;
 import ch.faetzminator.aocutil.grid.Grid;
 import ch.faetzminator.aocutil.grid.GridFactory;
 import ch.faetzminator.aocutil.grid.Position;
@@ -30,21 +26,6 @@ public class Day10 {
     }
 
     private long solution = 1L;
-
-    private void calculateDistance(final Grid<TileAtPosition> map, final TileAtPosition from) {
-        final Queue<TileAtPosition> queue = new LinkedList<>();
-        queue.add(from);
-        while (!queue.isEmpty()) {
-            final TileAtPosition current = queue.poll();
-            final int distance = current.getDistance(from) + 1;
-            for (final Direction direction : Direction.values()) {
-                final TileAtPosition next = map.getAt(current.getPosition().move(direction));
-                if (next.getElement() != Tile.CRYSTAL && next.setDistance(from, distance)) {
-                    queue.add(next);
-                }
-            }
-        }
-    }
 
     private int getShortestDistance(final TileAtPosition to, final List<TileAtPosition> others) {
         int min = Integer.MAX_VALUE;
@@ -65,7 +46,7 @@ public class Day10 {
 
         long sum = 0L;
         for (final TileAtPosition shelter : shelters) {
-            calculateDistance(map, shelter);
+            DistanceUtil.fillDistances(map, tile -> tile.getElement() != Tile.CRYSTAL, shelter);
             sum += getShortestDistance(shelter, robots);
         }
         solution*=sum;
@@ -75,29 +56,11 @@ public class Day10 {
         return solution;
     }
 
-    private static class TileAtPosition extends ElementAtPosition<Tile> {
-
-        private final Map<TileAtPosition, Integer> distances = new HashMap<>();
+    private static class TileAtPosition extends ElementWithDistances<Tile> {
 
         public TileAtPosition(final char character, final Position position) {
-            this(Tile.byChar(character), position);
+            super(Tile.byChar(character), position);
             setDistance(this, 0);
-        }
-
-        public TileAtPosition(final Tile element, final Position position) {
-            super(element, position);
-        }
-
-        public boolean setDistance(final TileAtPosition to, final int distance) {
-            return distances.putIfAbsent(to, distance) == null;
-        }
-
-        public boolean isReachable(final TileAtPosition to) {
-            return distances.containsKey(to);
-        }
-
-        public int getDistance(final TileAtPosition to) {
-            return distances.get(to);
         }
     }
 
